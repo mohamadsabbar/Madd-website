@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\AdminActivityController;
 use App\Http\Controllers\Web\AdminAnalyticsController;
 use App\Http\Controllers\Web\AdminDashboardController;
 use App\Http\Controllers\Web\AdminRouterController;
+use App\Http\Controllers\Web\AdminOutageController;
 use App\Http\Controllers\Web\AdminRenewalRequestController;
 use App\Http\Controllers\Web\AdminSmsController;
 use App\Http\Controllers\Web\AdminTicketController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\Web\AdminSubscriberController;
 use App\Http\Controllers\Web\AgentDashboardController;
 use App\Http\Controllers\Web\AuthWebController;
 use App\Http\Controllers\Web\CustomerPortalController;
+use App\Http\Controllers\Web\CustomerWifiPortalController;
 use App\Http\Controllers\Web\WhatsAppExtendController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -40,8 +42,8 @@ Route::permanentRedirect('/company', '/');
 /** تمديد ذاتي من زر واتساب (بدون تسجيل دخول) — رابط ثابت أو توكن ديناميكي */
 Route::get('/wa/extend', [WhatsAppExtendController::class, 'form'])->name('web.whatsapp.extend.form');
 Route::get('/wa/extend/', [WhatsAppExtendController::class, 'form']);
-Route::post('/wa/extend', [WhatsAppExtendController::class, 'submit'])->name('web.whatsapp.extend.submit');
-Route::post('/wa/extend/', [WhatsAppExtendController::class, 'submit']);
+Route::post('/wa/extend', [WhatsAppExtendController::class, 'submit'])->middleware('throttle:public-form')->name('web.whatsapp.extend.submit');
+Route::post('/wa/extend/', [WhatsAppExtendController::class, 'submit'])->middleware('throttle:public-form');
 Route::get('/wa/extend/{token}', [WhatsAppExtendController::class, 'show'])
     ->where('token', '[A-Za-z0-9]+')
     ->name('web.whatsapp.extend');
@@ -49,20 +51,31 @@ Route::get('/wa/extend/{token}', [WhatsAppExtendController::class, 'show'])
 /** بوابة المشترك — ويب (وأساس تطبيق الجوال عبر /api/customer/*) */
 Route::middleware('guest')->group(function () {
     Route::get('/my/login', [CustomerPortalController::class, 'showLogin'])->name('web.customer.login');
-    Route::post('/my/login', [CustomerPortalController::class, 'login'])->name('web.customer.login.submit');
+    Route::post('/my/login', [CustomerPortalController::class, 'login'])->middleware('throttle:login')->name('web.customer.login.submit');
 });
 
 Route::middleware(['auth', 'role:subscriber'])->prefix('my')->group(function () {
+    Route::get('/password', [CustomerPortalController::class, 'showPasswordForm'])->name('web.customer.password');
+    Route::post('/password', [CustomerPortalController::class, 'updatePassword'])->middleware('throttle:login')->name('web.customer.password.update');
+});
+
+Route::middleware(['auth', 'role:subscriber', 'password.changed'])->prefix('my')->group(function () {
     Route::get('/', [CustomerPortalController::class, 'dashboard'])->name('web.customer.dashboard');
     Route::get('/invoices', [CustomerPortalController::class, 'invoices'])->name('web.customer.invoices');
     Route::get('/usage', [CustomerPortalController::class, 'usage'])->name('web.customer.usage');
     Route::get('/plans', [CustomerPortalController::class, 'plans'])->name('web.customer.plans');
     Route::post('/renewal', [CustomerPortalController::class, 'requestRenewal'])->name('web.customer.renewal');
+    Route::get('/wifi', [CustomerWifiPortalController::class, 'show'])->name('web.customer.wifi');
+    Route::post('/wifi/claim', [CustomerWifiPortalController::class, 'claim'])->middleware('throttle:router-claim')->name('web.customer.wifi.claim');
+    Route::put('/wifi', [CustomerWifiPortalController::class, 'update'])->middleware('throttle:router-action')->name('web.customer.wifi.update');
+    Route::post('/wifi/reboot', [CustomerWifiPortalController::class, 'reboot'])->middleware('throttle:router-action')->name('web.customer.wifi.reboot');
+    Route::post('/wifi/devices/block', [CustomerWifiPortalController::class, 'block'])->middleware('throttle:router-action')->name('web.customer.wifi.block');
+    Route::put('/wifi/guest', [CustomerWifiPortalController::class, 'guest'])->middleware('throttle:router-action')->name('web.customer.wifi.guest');
 });
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthWebController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthWebController::class, 'login'])->name('web.login.submit');
+    Route::post('/login', [AuthWebController::class, 'login'])->middleware('throttle:login')->name('web.login.submit');
 });
 
 Route::middleware('auth')->group(function () {
@@ -91,6 +104,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/tickets/{ticket}/close', [AdminTicketController::class, 'close'])->name('web.admin.tickets.close');
         Route::post('/admin/tickets/{ticket}/reopen', [AdminTicketController::class, 'reopen'])->name('web.admin.tickets.reopen');
 
+        Route::get('/admin/outages', [AdminOutageController::class, 'index'])->name('web.admin.outages');
+        Route::post('/admin/outages', [AdminOutageController::class, 'store'])->name('web.admin.outages.store');
+        Route::post('/admin/outages/{outage}/update', [AdminOutageController::class, 'update'])->name('web.admin.outages.update');
+        Route::post('/admin/outages/{outage}/resolve', [AdminOutageController::class, 'resolve'])->name('web.admin.outages.resolve');
         Route::get('/admin/renewals', [AdminRenewalRequestController::class, 'index'])->name('web.admin.renewals');
         Route::patch('/admin/renewals/{renewalRequest}', [AdminRenewalRequestController::class, 'update'])->name('web.admin.renewals.update');
         Route::get('/admin/plans', [AdminDashboardController::class, 'plans'])->name('web.admin.plans');

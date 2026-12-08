@@ -294,3 +294,106 @@ body.cp-body {
 
 .cp-hint { text-align: center; margin-top: 1rem; font-size: 0.8rem; color: var(--cp-muted); }
 .cp-hint a { color: var(--cp-teal); font-weight: 700; }
+
+/* ===== راوتر البيت (wifi) ===== */
+.wf-muted { color: var(--cp-muted); font-size: 0.88rem; }
+.cp-card h2 i { margin-left: 0.25rem; }
+.wf-hero__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.wf-refresh {
+    color: #fff; background: rgba(255,255,255,0.18); width: 40px; height: 40px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; text-decoration: none;
+    transition: transform .3s, background .2s;
+}
+.wf-refresh:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+.wf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1rem; }
+.wf-stat {
+    display: flex; align-items: center; gap: 0.6rem; background: rgba(255,255,255,0.14);
+    border-radius: 12px; padding: 0.65rem 0.75rem;
+}
+.wf-stat > i { font-size: 1.3rem; opacity: .9; }
+.wf-stat strong { display: block; font-size: 1.05rem; }
+.wf-stat small { display: block; opacity: .85; font-size: 0.74rem; }
+.wf-dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; }
+.wf-dot.is-on { background: #4ade80; box-shadow: 0 0 0 4px rgba(74,222,128,.25); animation: wf-pulse 2s infinite; }
+.wf-dot.is-off { background: #f87171; }
+@keyframes wf-pulse { 50% { box-shadow: 0 0 0 7px rgba(74,222,128,.08); } }
+@media (max-width: 560px) { .wf-stats { grid-template-columns: 1fr; } }
+
+.wf-input {
+    width: 100%; font-family: inherit; font-size: 0.95rem; padding: 0.65rem 0.8rem;
+    border: 1px solid var(--cp-line); border-radius: 10px; background: #fff; color: var(--cp-ink);
+}
+.wf-input:focus { outline: none; border-color: var(--cp-teal); box-shadow: 0 0 0 3px var(--cp-mist); }
+.wf-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.wf-form .wf-input { flex: 1 1 220px; }
+.wf-form--stack { flex-direction: column; margin-top: 0.85rem; }
+.wf-form--stack label { display: grid; gap: 0.3rem; font-size: 0.85rem; font-weight: 700; color: var(--cp-muted); }
+.wf-pass { position: relative; display: block; }
+.wf-pass .wf-icon-btn { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); }
+
+.wf-claim { text-align: center; max-width: 520px; margin: 0 auto; }
+.wf-claim__icon {
+    width: 64px; height: 64px; margin: 0.25rem auto 0.75rem; border-radius: 18px; background: var(--cp-mist);
+    color: var(--cp-teal); font-size: 2rem; display: flex; align-items: center; justify-content: center;
+}
+.wf-claim .wf-form { margin-top: 1rem; }
+
+.wf-network__ssid { font-size: 1.35rem; font-weight: 800; color: var(--cp-ink); word-break: break-all; }
+.wf-bands { display: flex; gap: 0.35rem; margin: 0.4rem 0 0.75rem; }
+.wf-secret {
+    display: flex; align-items: center; gap: 0.5rem; background: var(--cp-surface);
+    border-radius: 10px; padding: 0.5rem 0.75rem;
+}
+.wf-secret code { flex: 1; font-size: 1rem; font-weight: 700; text-align: left; letter-spacing: .03em; }
+.wf-icon-btn {
+    border: 0; background: transparent; color: var(--cp-teal); cursor: pointer; width: 32px; height: 32px;
+    border-radius: 8px; font-size: 1rem;
+}
+.wf-icon-btn:hover { background: var(--cp-mist); }
+.wf-edit { margin-top: 0.9rem; border-top: 1px dashed var(--cp-line); padding-top: 0.75rem; }
+.wf-edit summary { cursor: pointer; color: var(--cp-teal); font-weight: 700; font-size: 0.9rem; list-style: none; }
+.wf-edit summary::-webkit-details-marker { display: none; }
+.wf-guest-state { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+
+.wf-devices { margin-top: 1rem; }
+.wf-devices__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.wf-devices__head h2 { margin: 0; }
+.wf-search { max-width: 240px; padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+.wf-list { list-style: none; margin: 0; padding: 0; }
+.wf-device {
+    display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--cp-line);
+}
+.wf-device:last-child { border-bottom: 0; }
+.wf-device__icon {
+    width: 42px; height: 42px; border-radius: 12px; background: var(--cp-mist); color: var(--cp-teal);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex: 0 0 auto;
+}
+.wf-device__info { flex: 1; min-width: 0; }
+.wf-device__info strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-device__info small { color: var(--cp-muted); font-size: 0.76rem; display: block; text-align: right; }
+.wf-device__state { font-size: 0.75rem; font-weight: 800; padding: 0.15rem 0.55rem; border-radius: 999px; }
+.wf-device.is-active .wf-device__state { background: #e8f6ef; color: var(--cp-ok); }
+.wf-device.is-idle .wf-device__state { background: #f1f5f9; color: var(--cp-muted); }
+.wf-device.is-idle .wf-device__icon { background: #f1f5f9; color: var(--cp-muted); }
+.wf-device.is-blocked .wf-device__state { background: #fdecec; color: var(--cp-danger); }
+.wf-device.is-blocked .wf-device__icon { background: #fdecec; color: var(--cp-danger); }
+.wf-chip {
+    font-family: inherit; font-size: 0.78rem; font-weight: 800; border-radius: 8px; padding: 0.35rem 0.7rem;
+    cursor: pointer; border: 1px solid var(--cp-line); background: #fff;
+}
+.wf-chip.is-block { color: var(--cp-danger); }
+.wf-chip.is-block:hover { background: #fdecec; border-color: #f5c2c0; }
+.wf-chip.is-unblock { color: var(--cp-ok); }
+.wf-chip.is-unblock:hover { background: #e8f6ef; }
+@media (max-width: 480px) { .wf-device__state { display: none; } }
+
+.wf-danger { margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.wf-danger h2 { margin-bottom: 0.25rem; }
+.wf-danger p { margin: 0; }
+.wf-btn-warn { background: #fff7e8; color: var(--cp-warn); border: 1px solid #fde3b5; }
+.wf-btn-warn:hover { background: #fdecc8; }
+.wf-spin {
+    width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%;
+    display: inline-block; animation: wf-rot .7s linear infinite;
+}
+@keyframes wf-rot { to { transform: rotate(360deg); } }

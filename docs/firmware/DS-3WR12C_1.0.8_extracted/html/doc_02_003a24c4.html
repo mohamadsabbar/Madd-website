@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="renderer" content="webkit"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,email=no,address=no"><meta http-equiv="pragma" content="no-cache"><title></title><link rel="shortcut icon" href="/favicon.ico"><script>if (!window.console) {
+            var fn = function () {
+            }
+            window.console = {
+                assert: fn,
+                clear: fn,
+                context: fn,
+                count: fn,
+                countReset: fn,
+                debug: fn,
+                dir: fn,
+                dirxml: fn,
+                error: fn,
+                group: fn,
+                groupCollapsed: fn,
+                groupEnd: fn,
+                info: fn,
+                log: fn,
+                memory: fn,
+                profile: fn,
+                profileEnd: fn,
+                table: fn,
+                time: fn,
+                timeEnd: fn,
+                timeLog: fn,
+                timeStamp: fn,
+                trace: fn,
+                warn: fn,
+            }
+        }
+        // window.currentYear = '';</script><link href="/static/css/0.7c8f.min.css?0c2c17eac2c436aab67a" rel="stylesheet"></head><body><div id="root"></div><script>function isIE(num) {
+            if (navigator.appName === 'Microsoft Internet Explorer') {
+                var tag = navigator.appVersion.split(';')[1].replace(/[ ]/g, '').replace(/MSIE/, ''); //MSIE10.0, 10.0, 9.0, 8.0
+
+                if (Number(tag) <= num) {
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return false;
+            }
+        }
+
+        function browserLang() {
+            var langMap = {
+                'zh-cn': 'zh-CN',
+                'zh-chs': 'zh-CN',
+                'zh-cht': 'zh-CN',
+                'zh-hans-cn': 'zh-CN',
+                'zh-hant-tw': 'zh-TW',
+                'zh-tw': 'zh-TW',
+                'zh-hk': 'zh-TW',
+                'zh-sg': 'zh-TW',
+                'zh-mo': 'zh-TW',
+                'es-419': 'mx-MX', //拉美西语用墨西哥代替
+                'pt-br': 'br-BR', //巴西葡语，用巴西代替
+                'pt-pt': 'pt-PT', //葡萄牙语
+                en: 'en-US',
+                de: 'de-DE', //德语
+                es: 'es-ES', //西班牙
+                fr: 'fr-FR', //法国
+                hu: 'hu-HU', //匈牙利
+                it: 'it-IT', //意大利
+                pl: 'pl-PL', //波兰
+                ro: 'ro-RO', //罗马尼亚
+                ar: 'ar-AR', //阿拉伯
+                tr: 'tr-TR', //土耳其
+                ru: 'ru-RU', //俄罗斯
+                pt: 'pt-PT', // 葡萄牙语
+                ko: 'ko-KO', //汉语
+                sa: 'ar-AR', //阿拉伯 ?
+                uk: 'uk-UK', //乌克兰
+                br: 'br-BR', //巴西葡语
+                nl: 'nl-NL', //荷兰语
+                cs: 'cs-CS', //捷克语
+                mx: 'mx-MX', //墨西哥
+                kk: 'kk-KK', //哈萨克语
+                bg: 'bg-BG', //保加利亚语
+            };
+            var lang = (navigator.language
+                || navigator.userLanguage
+                || navigator.browserLanguage
+                || navigator.systemLanguage).toLowerCase();
+
+
+            return langMap[lang] || langMap[lang.split('-')[0]] || DEFAULT_LANG;
+        }
+
+        if (isIE(9)) {
+            var DEFAULT_LANG = 'en-US';
+
+
+
+            var messages = JSON.parse('{"cs-CS":{"lower_browser":"Aktuální prohlížeč je zastaralý. Použijte prohlížeč IE10 nebo vyšší "},"de-DE":{"lower_browser":"Ihr aktueller Browser ist veraltet. Verwenden Sie IE10 oder höher "},"en-US":{"lower_browser":"The current browser is out of date. Please use IE10 or higher"},"es-ES":{"lower_browser":"El navegador actual está desactualizado. Utilice IE10 o posterior "},"fr-FR":{"lower_browser":"Le navigateur en cours est obsolète. Veuillez utiliser Internet Explorer 10 ou une version ultérieure "},"hu-HU":{"lower_browser":"Az aktuális böngésző elavult. Használja az IE10-es vagy újabb verziót "},"it-IT":{"lower_browser":"La versione corrente del browser non è aggiornata. Usare IE10 o versioni successive "},"nl-NL":{"lower_browser":"De huidige browser is verouderd. Gebruik IE10 of nieuwer "},"pl-PL":{"lower_browser":"Bieżąca przeglądarka jest nieaktualna. Użyj programu IE10 lub nowszego. "},"pt-PT":{"lower_browser":"O browser atual está desatualizado. Utilize o IE10 ou superior "},"ro-RO":{"lower_browser":"Motorul de căutare este neactualizat. Vă rugăm să utilizaţi IE10 sau o versiune ulterioară "},"ru-RU":{"lower_browser":"Используемый браузер устарел. Установите Internet Explorer 10 или более позднюю версию. "},"uk-UK":{"lower_browser":"Версія браузера застаріла. Використайте IE версії 10 або новішої "},"zh-TW":{"lower_browser":"目前瀏覽器版本太舊，請將您的瀏覽器升級到 IE10 以上版本。"}}');
+
+            var lang = browserLang();
+
+            var info = messages[lang] ? messages[lang].lower_browser : messages[DEFAULT_LANG].lower_browser;
+
+            document.getElementById('root').innerHTML = '<div class="rd-alert rd-alert--error"><div class="rd-alert__content rd-alert__title">' + info + '</div></div>'
+        }</script><script src="/js/libs/macro_config.js"></script><script>//移动端使用rem
+        if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+            // 设置 rem 函数
+            function setRem() {
+                var metalEl = document.querySelector('meta[name=\'viewport\']')
+                var dpr = window.devicePixelRatio || 1
+                var scale = /(Android)/i.test(navigator.userAgent) ? 1 : 1 / dpr
+                metalEl.setAttribute('content', 'width=device-width,viewport-fit=cover,initial-scale=' + scale + ',maximum-scale=' + scale + ',minimum-scale=' + scale + ',user-scalable=no')
+                // 320 默认大小16px; 320px = 20rem ;每个元素px基础上/16
+                var htmlWidth = document.documentElement.clientWidth || document.body.clientWidth// 得到html的Dom元素
+                var htmlDom = document.getElementsByTagName('html')[0]// 设置根元素字体大小
+                var fontSize = htmlWidth * 16 / 375
+                htmlDom.style.fontSize = fontSize + 'px'
+                var computedFontSize = parseFloat(window.getComputedStyle(htmlDom, null).fontSize)
+                //说明网页的字体被放大了 主要是UC的放大字体
+                if (fontSize !== computedFontSize) {
+                    htmlDom.style.fontSize = fontSize * (fontSize / computedFontSize) + 'px'
+                }
+            }
+            // 初始化
+            setRem()
+            /**为了解决oppo等用的内置垃圾浏览器 必须这么做 即有些时候返回的时候不执行js**/
+            window.addEventListener('pageshow', function (event) {
+                setRem()
+            });
+            // 改变窗口大小时重新设置 rem
+            window.addEventListener('resize', setRem)
+        }</script><script src="/js/13.5b13.js?0c2c17eac2c436aab67a"></script><script src="/js/12.5f68.js?0c2c17eac2c436aab67a"></script><script src="/js/11.80b2.js?0c2c17eac2c436aab67a"></script><script src="/js/1.658b.js?0c2c17eac2c436aab67a"></script><script src="/js/6.5fa7.js?0c2c17eac2c436aab67a"></script><script src="/js/5.cf15.js?0c2c17eac2c436aab67a"></script><script src="/js/8.0758.js?0c2c17eac2c436aab67a"></script><script src="/js/2.b38b.js?0c2c17eac2c436aab67a"></script><script src="/js/4.b373.js?0c2c17eac2c436aab67a"></script><script src="/js/7.df5b.js?0c2c17eac2c436aab67a"></script><script src="/js/3.5340.js?0c2c17eac2c436aab67a"></script><script src="/js/10.08c7.js?0c2c17eac2c436aab67a"></script><script src="/js/9.a965.js?0c2c17eac2c436aab67a"></script><script src="/js/0.7c8f.js?0c2c17eac2c436aab67a"></script><script src="/js/37.5fc3.js?0c2c17eac2c436aab67a"></script></body></html>

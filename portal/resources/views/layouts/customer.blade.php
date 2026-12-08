@@ -7,7 +7,7 @@
     <title>@yield('title', 'حسابي') | مدد</title>
     <link rel="stylesheet" href="{{ asset('fonts/neo-sans-arabic.css') }}?v=1">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{{ asset('css/customer-portal.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/customer-portal.css') }}?v=2">
 </head>
 <body class="cp-body">
 <div class="cp-shell">
@@ -29,6 +29,7 @@
             <a href="{{ route('web.customer.invoices') }}" class="{{ request()->routeIs('web.customer.invoices') ? 'is-active' : '' }}">الفواتير</a>
             <a href="{{ route('web.customer.usage') }}" class="{{ request()->routeIs('web.customer.usage') ? 'is-active' : '' }}">الاستهلاك</a>
             <a href="{{ route('web.customer.plans') }}" class="{{ request()->routeIs('web.customer.plans') ? 'is-active' : '' }}">الباقات</a>
+            <a href="{{ route('web.customer.wifi') }}" class="{{ request()->routeIs('web.customer.wifi*') ? 'is-active' : '' }}">راوتر البيت</a>
         </nav>
     </header>
 

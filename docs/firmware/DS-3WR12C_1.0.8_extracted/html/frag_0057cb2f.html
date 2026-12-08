@@ -1,0 +1,9 @@
+<html lang="en"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><link href="/static/css/0.7c8f.min.css" rel="stylesheet"><link href="/static/css/36.5f87.min.css" rel="stylesheet"><link href="/static/css/39.7659.min.css" rel="stylesheet"></head><body><script src="/js/13.5b13.js"></script><script src="/js/12.5f68.js"></script><script src="/js/11.80b2.js"></script><script src="/js/1.658b.js"></script><script src="/js/6.5fa7.js"></script><script src="/js/5.cf15.js"></script><script src="/js/8.0758.js"></script><script src="/js/2.b38b.js"></script><script src="/js/4.b373.js"></script><script src="/js/7.df5b.js"></script><script src="/js/3.5340.js"></script><script src="/js/10.08c7.js"></script><script src="/js/9.a965.js"></script><script src="/js/0.7c8f.js"></script><script src="/js/36.5f87.js"></script><script src="/js/37.5fc3.js"></script><script src="/js/39.7659.js"></script></body><script>const loginType = window.sessionStorage.getItem('loginType');
+    if (loginType === 'pc') {
+        if ((navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i))) {
+            history.back();
+        }
+    } else {
+        window.sessionStorage.setItem('loginType', 'pc');
+        window.location.href = '/index.html';
+    }</script></html>
